@@ -1,0 +1,518 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Gen C Admin Console</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#f0bc92",
+                        "inverse-surface": "#33302b",
+                        "outline": "#82746b",
+                        "secondary-fixed-dim": "#f5be48",
+                        "on-secondary-fixed": "#261900",
+                        "primary-fixed": "#ffdcc2",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "surface-dim": "#dfd9d1",
+                        "tertiary": "#5d0800",
+                        "surface-container-high": "#eee7df",
+                        "on-primary-container": "#d6a47c",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#2e1500",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1e1b17",
+                        "on-tertiary-container": "#ff907a",
+                        "primary-container": "#5d3a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#fff8f1",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#f0bc92",
+                        "on-tertiary-fixed-variant": "#862110",
+                        "on-surface-variant": "#50453c",
+                        "on-surface": "#1e1b17",
+                        "surface-bright": "#fff8f1",
+                        "on-tertiary-fixed": "#3f0400",
+                        "on-primary-fixed-variant": "#623f1e",
+                        "outline-variant": "#d4c3b8",
+                        "error": "#ba1a1a",
+                        "background": "#fff8f1",
+                        "surface-tint": "#7d5633",
+                        "secondary-fixed": "#ffdea4",
+                        "tertiary-fixed": "#ffdad3",
+                        "tertiary-container": "#801c0c",
+                        "surface-container-low": "#f9f3eb",
+                        "on-secondary-fixed-variant": "#5d4200",
+                        "inverse-on-surface": "#f7f0e8",
+                        "on-secondary-container": "#735200",
+                        "primary": "#432406",
+                        "surface-container": "#f4ede5",
+                        "surface-variant": "#e8e1da",
+                        "secondary": "#7b5900",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e8e1da",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#ffc64f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "md": "24px",
+                        "xl": "80px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-md": ["Nunito Sans"],
+                        "body-lg": ["Nunito Sans"],
+                        "label-md": ["Nunito Sans"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-transition { transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .stagger-in { animation: slideUp 0.6s ease forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        
+        .gold-glow { box-shadow: 0px 10px 30px rgba(212, 160, 43, 0.15); }
+        .active-slide-indicator {
+            position: absolute;
+            left: 0;
+            width: 4px;
+            background: #ffc64f;
+            border-radius: 0 4px 4px 0;
+            transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .low-stock-pulse { animation: pulseWarning 2s infinite; }
+        @keyframes pulseWarning {
+            0% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(186, 26, 26, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+
+        .chart-bar { transform-origin: bottom; transition: transform 1s ease; }
+        .chart-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 2s forwards ease-in-out; }
+        @keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+        .toast-slide { animation: toastIn 0.5s ease forwards, toastOut 0.5s ease forwards 4.5s; }
+        @keyframes toastIn { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes toastOut { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container">
+<!-- Toast Notification Layer -->
+<div class="fixed top-gutter left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-base pointer-events-none" id="toast-container">
+<div class="toast-slide bg-surface-container-highest border border-outline-variant/30 rounded-xl px-md py-sm shadow-xl flex items-center gap-sm pointer-events-auto">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<div>
+<p class="font-label-md text-on-surface">New Order Received</p>
+<p class="text-[12px] text-on-surface-variant">Order #9421 - 12x Golden Churros</p>
+</div>
+</div>
+</div>
+<!-- Sidebar Wrapper -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container dark:bg-inverse-surface border-r border-outline-variant/30 shadow-xl sidebar-transition flex flex-col z-50 overflow-hidden" id="sidebar">
+<div class="p-md flex items-center gap-base">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">restaurant_menu</span>
+</div>
+<span class="font-display-lg text-[24px] text-primary whitespace-nowrap">Gen C</span>
+</div>
+<div class="px-md py-base mb-lg">
+<div class="flex items-center gap-sm bg-surface-container-high p-sm rounded-xl">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a boutique bakery manager, soft studio lighting, warm tones, high-end professional aesthetic, minimal background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtxTm1PkDy1DRz80iq2MyRZgAcmOOBzOx8G0xX7W7w6Zlyqq0SM9OnovLDHkSdk7bIYkDjPSlPgHgTMbVV6bkRkzpA7jhxN69e8wHHRhNYk3xi5w5RUyUkg2VotbIzExDvyy0dNbP9GwV3OSFObC4upod71X8b4US1uo8vNSBET-bojRtr_ay3jcqCSGhWMxmtmbaboGtsLHR8ijk8X4pkP5wCM7tTIXxX_o1T0uD5bPf3Up8mamFuMQ">
+<div class="overflow-hidden">
+<p class="font-label-md text-on-surface truncate">Admin Console</p>
+<p class="text-[11px] text-on-surface-variant truncate">Managing Gen C</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-md space-y-base relative">
+<!-- Active Indicator -->
+<div class="active-slide-indicator h-10 top-0" id="active-indicator"></div>
+<a class="nav-item flex items-center gap-md p-md rounded-xl transition-all duration-300 bg-secondary-container dark:bg-secondary text-on-secondary-container font-bold shadow-[0px_4px_15px_rgba(212,160,43,0.2)]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="nav-text">Dashboard</span>
+</a>
+<a class="nav-item flex items-center gap-md p-md rounded-xl transition-all duration-300 text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="nav-text">Menu Management</span>
+</a>
+<a class="nav-item flex items-center gap-md p-md rounded-xl transition-all duration-300 text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="nav-text">Orders</span>
+</a>
+<a class="nav-item flex items-center gap-md p-md rounded-xl transition-all duration-300 text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="nav-text">Customers</span>
+</a>
+<a class="nav-item flex items-center gap-md p-md rounded-xl transition-all duration-300 text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="nav-text">Analytics</span>
+</a>
+</nav>
+<div class="p-md border-t border-outline-variant/20 space-y-base">
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="nav-text">Settings</span>
+</a>
+<button class="w-full bg-gradient-to-r from-secondary to-[#FF907A] text-white py-sm rounded-[28px] font-label-md flex items-center justify-center gap-xs gold-glow hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="nav-text">New Seasonal Item</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 p-lg min-h-screen">
+<!-- Header -->
+<header class="flex justify-between items-center mb-lg">
+<div>
+<h1 class="font-headline-md text-primary">Overview Dashboard</h1>
+<p class="text-on-surface-variant">Welcome back, your artisanal empire is thriving.</p>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative group">
+<input class="pl-xl pr-md py-sm rounded-full bg-surface-container border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-secondary/50 transition-all w-64" placeholder="Search orders..." type="text">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container border border-outline-variant/30 text-on-surface hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-md mb-lg">
+<!-- Card 1 -->
+<div class="stagger-in bg-surface-container-lowest p-md rounded-xl border border-[#D4A02B]/20 gold-glow flex flex-col gap-sm" style="animation-delay: 0.1s;">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-primary-container/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex items-center text-secondary font-bold gap-xs">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span class="text-xs">12%</span>
+</div>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md uppercase tracking-wider">Daily Revenue</p>
+<h2 class="font-headline-sm text-primary count-up" data-value="12450">7,884</h2>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="stagger-in bg-surface-container-lowest p-md rounded-xl border border-[#D4A02B]/20 gold-glow flex flex-col gap-sm" style="animation-delay: 0.2s;">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-secondary-container/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div class="flex items-center text-secondary font-bold gap-xs animate-bounce">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span class="text-xs">8.2%</span>
+</div>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md uppercase tracking-wider">Total Orders</p>
+<h2 class="font-headline-sm text-primary count-up" data-value="842">533</h2>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="stagger-in bg-surface-container-lowest p-md rounded-xl border border-error/20 flex flex-col gap-sm low-stock-pulse" style="animation-delay: 0.3s;">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-error-container/10 rounded-lg text-error">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<span class="text-xs text-error font-bold px-base py-xs bg-error-container rounded-full uppercase">Alert</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md uppercase tracking-wider">Low Stock Items</p>
+<h2 class="font-headline-sm text-error count-up" data-value="3">1</h2>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="stagger-in bg-surface-container-lowest p-md rounded-xl border border-[#D4A02B]/20 gold-glow flex flex-col gap-sm" style="animation-delay: 0.4s;">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-tertiary-container/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined">star</span>
+</div>
+<div class="flex items-center text-on-surface-variant font-bold gap-xs">
+<span class="text-xs">Stable</span>
+</div>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md uppercase tracking-wider">Customer Satisfaction</p>
+<h2 class="font-headline-sm text-primary">4.9/5</h2>
+</div>
+</div>
+</section>
+<!-- Main Dashboard Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg mb-lg">
+<!-- Charts Section -->
+<div class="lg:col-span-2 space-y-lg">
+<!-- Revenue Line Chart -->
+<div class="bg-surface-container-lowest p-gutter rounded-xl border border-[#D4A02B]/10 gold-glow">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-primary">Revenue Trend</h3>
+<div class="flex gap-sm">
+<button class="px-md py-xs rounded-full border border-outline-variant text-xs hover:bg-surface-container transition-colors">Weekly</button>
+<button class="px-md py-xs rounded-full bg-secondary text-white text-xs">Monthly</button>
+</div>
+</div>
+<div class="h-64 w-full relative">
+<svg class="w-full h-full" viewBox="0 0 800 200">
+<defs>
+<linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#FFC64F" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#FFC64F" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<path class="chart-line fill-none stroke-secondary stroke-[3]" d="M0,180 Q100,160 200,100 T400,120 T600,60 T800,40"></path>
+<path d="M0,180 Q100,160 200,100 T400,120 T600,60 T800,40 V200 H0 Z" fill="url(#chartGradient)"></path>
+</svg>
+</div>
+</div>
+<!-- Bento Grid: Secondary Metrics -->
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-surface-container-low p-md rounded-xl border border-outline-variant/20">
+<h4 class="font-label-md text-on-surface-variant mb-sm">Sales by Category</h4>
+<div class="flex items-center justify-between">
+<div class="w-24 h-24 relative">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="16" stroke="#e8e1da" stroke-width="4"></circle>
+<circle class="chart-line" cx="18" cy="18" fill="none" r="16" stroke="#7b5900" stroke-dasharray="75, 100" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-bold text-primary">75%</div>
+</div>
+<div class="flex-1 ml-md space-y-xs">
+<div class="flex items-center gap-xs text-[12px]"><span class="w-2 h-2 rounded-full bg-secondary"></span> Artisanal Churros</div>
+<div class="flex items-center gap-xs text-[12px]"><span class="w-2 h-2 rounded-full bg-outline-variant"></span> Beverages</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl border border-outline-variant/20 flex flex-col">
+<h4 class="font-label-md text-on-surface-variant mb-sm">Peak Hours</h4>
+<div class="flex-1 flex items-end gap-xs h-20">
+<div class="chart-bar w-full bg-secondary/20 rounded-t-sm h-[40%]"></div>
+<div class="chart-bar w-full bg-secondary/40 rounded-t-sm h-[60%]"></div>
+<div class="chart-bar w-full bg-secondary/70 rounded-t-sm h-[90%]"></div>
+<div class="chart-bar w-full bg-secondary rounded-t-sm h-[100%]"></div>
+<div class="chart-bar w-full bg-secondary/80 rounded-t-sm h-[80%]"></div>
+<div class="chart-bar w-full bg-secondary/50 rounded-t-sm h-[50%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Orders Section -->
+<div class="bg-surface-container-lowest p-gutter rounded-xl border border-[#D4A02B]/10 gold-glow">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-primary">Recent Orders</h3>
+<button class="text-secondary font-label-md hover:underline">View All</button>
+</div>
+<div class="space-y-base">
+<!-- Order Row -->
+<div class="group p-sm border-b border-outline-variant/10 hover:bg-secondary-container/10 transition-all cursor-pointer rounded-lg relative">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<p class="font-label-md text-on-surface">John Doe</p>
+<p class="text-[12px] text-on-surface-variant">#9421 • 2 mins ago</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-on-surface">$42.00</p>
+<span class="inline-flex items-center gap-xs px-base py-xs bg-secondary-container/50 text-on-secondary-container rounded-full text-[10px] uppercase font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> Processing
+                                </span>
+</div>
+</div>
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary opacity-0 group-hover:opacity-100 transition-opacity rounded-full"></div>
+</div>
+<!-- Order Row -->
+<div class="group p-sm border-b border-outline-variant/10 hover:bg-secondary-container/10 transition-all cursor-pointer rounded-lg relative">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary font-bold">AS</div>
+<div>
+<p class="font-label-md text-on-surface">Alice Smith</p>
+<p class="text-[12px] text-on-surface-variant">#9420 • 15 mins ago</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-on-surface">$18.50</p>
+<span class="inline-flex items-center gap-xs px-base py-xs bg-surface-container-high text-on-surface-variant rounded-full text-[10px] uppercase font-bold">
+                                    Shipped
+                                </span>
+</div>
+</div>
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary opacity-0 group-hover:opacity-100 transition-opacity rounded-full"></div>
+</div>
+<!-- Order Row -->
+<div class="group p-sm border-b border-outline-variant/10 hover:bg-secondary-container/10 transition-all cursor-pointer rounded-lg relative">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-bold">RK</div>
+<div>
+<p class="font-label-md text-on-surface">Robert King</p>
+<p class="text-[12px] text-on-surface-variant">#9419 • 1 hour ago</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-on-surface">$126.00</p>
+<span class="inline-flex items-center gap-xs px-base py-xs bg-secondary-container/50 text-on-secondary-container rounded-full text-[10px] uppercase font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> Processing
+                                </span>
+</div>
+</div>
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary opacity-0 group-hover:opacity-100 transition-opacity rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inventory Warning Section -->
+<section class="bg-error-container/10 p-md rounded-xl border border-error/20 flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-error rounded-full flex items-center justify-center text-white low-stock-pulse">
+<span class="material-symbols-outlined">priority_high</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-error">Inventory Alert</h4>
+<p class="text-on-error-container">The 'Gold Cocoa Dust' is currently at critical levels (3kg remaining).</p>
+</div>
+</div>
+<button class="bg-error text-white px-lg py-sm rounded-full font-label-md hover:brightness-110 transition-all">Order Now</button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="ml-64 w-full pt-xl pb-lg border-t border-outline-variant/20 bg-surface-container-lowest">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md px-gutter md:px-xl max-w-container-max mx-auto">
+<div class="md:col-span-2">
+<h2 class="font-display-lg text-[32px] text-primary mb-md">Gen C</h2>
+<p class="text-on-surface-variant max-w-xs">© 2024 Gen C Artisanal Churros. Handcrafted with Gold &amp; Cocoa. Real-time dashboard powered by luxury insights.</p>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-sm">Links</h4>
+<ul class="space-y-xs text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact Support</a></li>
+</ul>
+</div>
+<div class="flex justify-end items-end">
+<div class="text-right">
+<p class="font-label-md text-primary">System Status</p>
+<div class="flex items-center justify-end gap-xs text-[12px] text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> All systems operational
+                    </div>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Number Counting Animation
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const val = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = obj.getAttribute('data-value').includes('$') ? '$' + val.toLocaleString() : val.toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const countElements = document.querySelectorAll('.count-up');
+        countElements.forEach(el => {
+            const val = parseInt(el.getAttribute('data-value').replace('$', '').replace(',', ''));
+            animateValue(el, 0, val, 2000);
+        });
+
+        // Sidebar Collapse/Expand Interaction
+        const sidebar = document.getElementById('sidebar');
+        const main = document.querySelector('main');
+        const footer = document.querySelector('footer');
+        let isCollapsed = false;
+
+        // Auto toast generator
+        setTimeout(() => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-slide bg-surface-container-highest border border-outline-variant/30 rounded-xl px-md py-sm shadow-xl flex items-center gap-sm pointer-events-auto';
+            toast.innerHTML = `
+                <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">inventory</span>
+                <div>
+                    <p class="font-label-md text-on-surface">Inventory Alert</p>
+                    <p class="text-[12px] text-on-surface-variant">Cinnamon Sugar low in main store</p>
+                </div>
+            `;
+            container.appendChild(toast);
+        }, 3000);
+
+        // Sidebar active indicator logic
+        const navItems = document.querySelectorAll('.nav-item');
+        const indicator = document.getElementById('active-indicator');
+        
+        navItems.forEach((item, index) => {
+            item.addEventListener('mouseenter', () => {
+                const rect = item.getBoundingClientRect();
+                const parentRect = item.offsetParent.getBoundingClientRect();
+                indicator.style.top = `${item.offsetTop}px`;
+                indicator.style.height = `${item.offsetHeight}px`;
+            });
+        });
+
+        // Chart Bar Animation on View
+        const bars = document.querySelectorAll('.chart-bar');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transform = 'scaleY(1)';
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, { threshold: 0.5 });
+
+        bars.forEach(bar => {
+            bar.style.transform = 'scaleY(0)';
+            bar.style.opacity = '0';
+            observer.observe(bar);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Join Gen C | Artisanal Churros &amp; Cocoa</title>
+<meta content="Register for Gen C to enjoy premium handcrafted churros and exclusive rewards." name="description">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#f0bc92",
+                    "inverse-surface": "#33302b",
+                    "outline": "#82746b",
+                    "secondary-fixed-dim": "#f5be48",
+                    "on-secondary-fixed": "#261900",
+                    "primary-fixed": "#ffdcc2",
+                    "tertiary-fixed-dim": "#ffb4a5",
+                    "surface-dim": "#dfd9d1",
+                    "tertiary": "#5d0800",
+                    "surface-container-high": "#eee7df",
+                    "on-primary-container": "#d6a47c",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#2e1500",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1e1b17",
+                    "on-tertiary-container": "#ff907a",
+                    "primary-container": "#5d3a1a",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#fff8f1",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#f0bc92",
+                    "on-tertiary-fixed-variant": "#862110",
+                    "on-surface-variant": "#50453c",
+                    "on-surface": "#1e1b17",
+                    "surface-bright": "#fff8f1",
+                    "on-tertiary-fixed": "#3f0400",
+                    "on-primary-fixed-variant": "#623f1e",
+                    "outline-variant": "#d4c3b8",
+                    "error": "#ba1a1a",
+                    "background": "#fff8f1",
+                    "surface-tint": "#7d5633",
+                    "secondary-fixed": "#ffdea4",
+                    "tertiary-fixed": "#ffdad3",
+                    "tertiary-container": "#801c0c",
+                    "surface-container-low": "#f9f3eb",
+                    "on-secondary-fixed-variant": "#5d4200",
+                    "inverse-on-surface": "#f7f0e8",
+                    "on-secondary-container": "#735200",
+                    "primary": "#432406",
+                    "surface-container": "#f4ede5",
+                    "surface-variant": "#e8e1da",
+                    "secondary": "#7b5900",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e8e1da",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#ffc64f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "gutter": "24px",
+                    "lg": "48px",
+                    "md": "24px",
+                    "xl": "80px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Nunito Sans"],
+                    "body-lg": ["Nunito Sans"],
+                    "label-md": ["Nunito Sans"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-sm": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes float-particle {
+            0% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.4; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-100vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            background: #D4A02B;
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: 0;
+            z-index: 0;
+        }
+
+        .input-focus-glow:focus-within {
+            box-shadow: 0px 0px 15px rgba(212, 160, 43, 0.25);
+            border-color: #D4A02B;
+        }
+
+        .shimmer-gold {
+            background: linear-gradient(90deg, #D4A02B 0%, #FFDEA4 50%, #D4A02B 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .gold-confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #D4A02B;
+            z-index: 100;
+        }
+
+        .password-strength-fill {
+            transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease;
+        }
+
+        .requirement-item {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform: translateX(-10px);
+            opacity: 0.6;
+        }
+
+        .requirement-item.met {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .card-scale-in {
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .custom-checkbox input:checked + .checkbox-box::after {
+            content: 'check';
+            font-family: 'Material Symbols Outlined';
+            font-size: 14px;
+            color: white;
+            animation: popIn 0.2s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .floating-gift {
+            animation: floatGift 3s ease-in-out infinite;
+        }
+
+        @keyframes floatGift {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden font-body-md selection:bg-secondary-container/30">
+<!-- Background Particles -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" id="particle-container"></div>
+<!-- Golden Swirl Decoration -->
+<div class="fixed top-[-10%] right-[-10%] opacity-10 pointer-events-none scale-150 rotate-12 z-0">
+<svg fill="none" height="400" viewBox="0 0 400 400" width="400" xmlns="http://www.w3.org/2000/svg">
+<path d="M50 200C50 117.157 117.157 50 200 50C282.843 50 350 117.157 350 200C350 282.843 282.843 350 200 350C117.157 350 50 282.843 50 200Z" stroke="#D4A02B" stroke-dasharray="10 10" stroke-width="2"></path>
+<path d="M100 200C100 144.772 144.772 100 200 100C255.228 100 300 144.772 300 200C300 255.228 255.228 300 200 300C144.772 300 100 255.228 100 200Z" stroke="#D4A02B" stroke-width="1.5"></path>
+<circle cx="200" cy="200" r="50" stroke="#D4A02B" stroke-width="1"></circle>
+</svg>
+</div>
+<!-- Top App Bar Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/20 shadow-[0px_10px_30px_rgba(212,160,43,0.05)]">
+<div class="flex justify-between items-center px-gutter md:px-xl py-base max-w-container-max mx-auto h-20">
+<div class="flex items-center gap-base">
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight">Gen C</span>
+</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Menu</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Locations</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Gifts</a>
+</nav>
+<div class="flex items-center gap-base">
+<button class="p-sm rounded-full hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-xl px-gutter flex flex-col items-center justify-center min-h-screen z-10 relative">
+<div class="w-full max-w-[540px] bg-surface-container-lowest rounded-[32px] p-md md:p-lg border border-secondary/20 shadow-[0px_20px_50px_rgba(67,36,6,0.08)] card-scale-in">
+<!-- Header Section -->
+<div class="text-center mb-lg">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-xs">Create Account</h1>
+<p class="font-body-md text-on-surface-variant">Step into the golden world of Gen C Artisanal Churros.</p>
+</div>
+<form class="space-y-gutter" id="registrationForm">
+<!-- Name Field -->
+<div class="space-y-xs group">
+<label class="block font-label-md text-label-md text-on-surface-variant ml-sm transition-all group-focus-within:text-secondary group-focus-within:translate-x-1" for="fullName">Full Name</label>
+<div class="relative flex items-center bg-surface border border-outline-variant rounded-xl input-focus-glow transition-all duration-300">
+<span class="material-symbols-outlined absolute left-sm text-outline-variant group-focus-within:text-secondary">person</span>
+<input class="w-full bg-transparent border-none py-sm pl-11 pr-sm focus:ring-0 text-on-surface placeholder:text-outline-variant/60" id="fullName" placeholder="Goldie Graham" type="text">
+</div>
+</div>
+<!-- Email Field -->
+<div class="space-y-xs group">
+<label class="block font-label-md text-label-md text-on-surface-variant ml-sm transition-all group-focus-within:text-secondary group-focus-within:translate-x-1" for="email">Email Address</label>
+<div class="relative flex items-center bg-surface border border-outline-variant rounded-xl input-focus-glow transition-all duration-300">
+<span class="material-symbols-outlined absolute left-sm text-outline-variant group-focus-within:text-secondary">mail</span>
+<input class="w-full bg-transparent border-none py-sm pl-11 pr-sm focus:ring-0 text-on-surface placeholder:text-outline-variant/60" id="email" placeholder="goldie@churros.com" type="email">
+</div>
+<div class="hidden text-error text-[12px] px-sm mt-1 animate-bounce" id="emailError">Please enter a valid email address.</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs group relative">
+<label class="block font-label-md text-label-md text-on-surface-variant ml-sm transition-all group-focus-within:text-secondary group-focus-within:translate-x-1" for="password">Create Password</label>
+<div class="relative flex items-center bg-surface border border-outline-variant rounded-xl input-focus-glow transition-all duration-300">
+<span class="material-symbols-outlined absolute left-sm text-outline-variant group-focus-within:text-secondary">lock</span>
+<input class="w-full bg-transparent border-none py-sm pl-11 pr-sm focus:ring-0 text-on-surface placeholder:text-outline-variant/60" id="password" placeholder="••••••••" type="password">
+</div>
+<!-- Password Strength Meter -->
+<div class="mt-base space-y-xs px-xs">
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="password-strength-fill h-full w-0 bg-error" id="strengthBar"></div>
+</div>
+<div class="text-[12px] font-label-md text-outline-variant" id="strengthText">Strength: Needs more churros</div>
+</div>
+<!-- Requirements Checklist -->
+<ul class="mt-base space-y-1.5 px-sm" id="passwordRequirements">
+<li class="requirement-item flex items-center gap-2 text-[13px] text-on-surface-variant/70" data-req="length">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>At least 8 characters</span>
+</li>
+<li class="requirement-item flex items-center gap-2 text-[13px] text-on-surface-variant/70" data-req="special">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Special character &amp; number</span>
+</li>
+</ul>
+</div>
+<!-- Birthday Bonus Section -->
+<div class="p-sm rounded-2xl bg-secondary-container/10 border border-secondary/10 flex items-center gap-md relative overflow-hidden group">
+<div class="floating-gift">
+<span class="material-symbols-outlined text-display-lg text-secondary" style="font-variation-settings: 'FILL' 1;">card_giftcard</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-secondary shimmer-gold">Birthday Bonus</h4>
+<p class="text-[13px] text-on-surface-variant leading-tight">Tell us your birthday and get a free Golden Dip Churro box every year!</p>
+<input class="mt-base bg-surface border-outline-variant rounded-lg text-sm px-2 py-1 w-full focus:ring-secondary focus:border-secondary" type="date">
+</div>
+</div>
+<!-- Terms Checkbox -->
+<div class="flex items-start gap-sm px-sm">
+<label class="custom-checkbox relative flex items-center cursor-pointer">
+<input class="sr-only" id="terms" type="checkbox">
+<div class="checkbox-box w-5 h-5 border-2 border-secondary rounded flex items-center justify-center bg-surface transition-all duration-300"></div>
+<style>
+                            #terms:checked + .checkbox-box { background-color: #7b5900; border-color: #7b5900; }
+                        </style>
+</label>
+<p class="text-[13px] text-on-surface-variant">I agree to the <a class="text-secondary underline underline-offset-2 decoration-secondary/30" href="#">Terms of Service</a> and our <a class="text-secondary underline underline-offset-2 decoration-secondary/30" href="#">Privacy Policy</a>.</p>
+</div>
+<!-- Action Button -->
+<button class="w-full py-md rounded-full bg-gradient-to-r from-[#D4A02B] to-[#FF907A] text-white font-label-md text-label-md shadow-[0px_10px_30px_rgba(212,160,43,0.3)] hover:shadow-[0px_15px_40px_rgba(212,160,43,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-base" id="createAccountBtn" type="submit">
+                    Create Account
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center font-body-md text-on-surface-variant">
+                    Already a connoisseur? 
+                    <a class="text-secondary font-bold hover:underline" href="#">Log in</a>
+</p>
+</form>
+</div>
+<!-- Footer Shell Integration -->
+<footer class="w-full pt-xl pb-lg mt-xl border-t border-outline-variant/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md px-gutter md:px-xl max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2">
+<span class="font-display-lg text-display-lg text-primary mb-md block">Gen C</span>
+<p class="font-body-md text-on-surface-variant max-w-xs">© 2024 Gen C Artisanal Churros. Handcrafted with Gold &amp; Cocoa.</p>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-base">Community</h5>
+<ul class="space-y-xs">
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-base">Support</h5>
+<ul class="space-y-xs">
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Refund Policy</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</main>
+<script>
+        // Particle Background Generator
+        function createParticles() {
+            const container = document.getElementById('particle-container');
+            const particleCount = 25;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 8 + 4;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 10;
+                const duration = Math.random() * 20 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.bottom = `-50px`;
+                particle.style.animation = `float-particle ${duration}s linear ${delay}s infinite`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Password Strength Logic
+        const passwordInput = document.getElementById('password');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        const reqItems = document.querySelectorAll('.requirement-item');
+
+        passwordInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            let strength = 0;
+            
+            // Requirements Check
+            const hasLength = val.length >= 8;
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(val) && /\d/.test(val);
+
+            // Update List UI
+            if(hasLength) {
+                reqItems[0].classList.add('met');
+                reqItems[0].querySelector('span').innerText = 'check_circle';
+                reqItems[0].querySelector('span').style.color = '#7b5900';
+                strength += 50;
+            } else {
+                reqItems[0].classList.remove('met');
+                reqItems[0].querySelector('span').innerText = 'radio_button_unchecked';
+                reqItems[0].querySelector('span').style.color = 'inherit';
+            }
+
+            if(hasSpecial) {
+                reqItems[1].classList.add('met');
+                reqItems[1].querySelector('span').innerText = 'check_circle';
+                reqItems[1].querySelector('span').style.color = '#7b5900';
+                strength += 50;
+            } else {
+                reqItems[1].classList.remove('met');
+                reqItems[1].querySelector('span').innerText = 'radio_button_unchecked';
+                reqItems[1].querySelector('span').style.color = 'inherit';
+            }
+
+            // Update Bar UI
+            strengthBar.style.width = `${strength}%`;
+            if (strength === 0) {
+                strengthBar.className = 'password-strength-fill h-full w-0 bg-error';
+                strengthText.innerText = 'Strength: Needs more churros';
+            } else if (strength <= 50) {
+                strengthBar.className = 'password-strength-fill h-full bg-secondary-container animate-pulse';
+                strengthText.innerText = 'Strength: Getting warmer...';
+            } else {
+                strengthBar.className = 'password-strength-fill h-full bg-secondary';
+                strengthText.innerText = 'Strength: Golden & Secure';
+            }
+        });
+
+        // Confetti Success Effect
+        function launchConfetti() {
+            for(let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('gold-confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = i % 2 === 0 ? '#D4A02B' : '#FFF8F1';
+                confetti.style.borderRadius = i % 2 === 0 ? '50%' : '2px';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                
+                document.body.appendChild(confetti);
+
+                const animation = confetti.animate([
+                    { transform: `translate3d(0, 0, 0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate3d(${(Math.random() - 0.5) * 400}px, 100vh, 0) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 1000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)',
+                    fill: 'forwards'
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // Form Submission
+        document.getElementById('registrationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            
+            if(!emailInput.value.includes('@')) {
+                emailError.classList.remove('hidden');
+                emailInput.parentElement.classList.add('border-error');
+                return;
+            } else {
+                emailError.classList.add('hidden');
+                emailInput.parentElement.classList.remove('border-error');
+            }
+
+            const btn = document.getElementById('createAccountBtn');
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Authenticating...';
+            btn.style.opacity = '0.8';
+
+            setTimeout(() => {
+                launchConfetti();
+                btn.innerHTML = '<span class="material-symbols-outlined">verified</span> Welcome to Gen C!';
+                btn.className = 'w-full py-md rounded-full bg-secondary text-white font-label-md text-label-md shadow-xl transition-all duration-500';
+            }, 1500);
+        });
+
+        // Initialize background
+        createParticles();
+    </script>
+</body></html>

@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block main %}
+<section class="container page-head">
+    <p class="eyebrow">Order history</p>
+    <h1>Orders Placed</h1>
+</section>
+
+<section class="container section">
+    {% if orders %}
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Status</th>
+                        <th class="right">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td><strong>#{{ order.id }}</strong></td>
+                            <td>{{ order.created_at }}</td>
+                            <td>
+                                <ul class="item-list">
+                                    {% for item in order["items"] %}
+                                        <li>{{ item.quantity }} &times; {{ item.name }} <span class="muted">({{ item.price | peso }} each)</span></li>
+                                    {% endfor %}
+                                </ul>
+                            </td>
+                            <td><span class="status">{{ order.status }}</span></td>
+                            <td class="right"><strong>{{ order.total | peso }}</strong></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty">
+            <p>You haven't placed any orders yet.</p>
+            <a href="{{ url_for('menu') }}" class="btn btn-primary">Order Your First Churros</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

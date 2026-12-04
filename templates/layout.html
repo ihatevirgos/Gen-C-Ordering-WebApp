@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gen-C | {% block title %}Churros{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='genC_Logo_noBG.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="{{ url_for('index') }}" class="brand">
+                <img src="{{ url_for('static', filename='genC_Logo_noBG.png') }}" alt="Gen-C logo">
+                <span>Gen-C</span>
+            </a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu"><span></span></label>
+
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}">Home</a>
+                <a href="{{ url_for('menu') }}" class="{{ 'active' if request.endpoint == 'menu' }}">Menu</a>
+                {% if username %}
+                    <a href="{{ url_for('orders') }}" class="{{ 'active' if request.endpoint == 'orders' }}">My Orders</a>
+                    <a href="{{ url_for('cart') }}" class="cart-link {{ 'active' if request.endpoint == 'cart' }}">
+                        Cart <span class="badge">{{ cart_count }}</span>
+                    </a>
+                    <span class="nav-user">Hi, {{ username }}</span>
+                    <button type="button" class="btn btn-outline btn-sm" data-logout>Log Out</button>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="{{ 'active' if request.endpoint == 'login' }}">Log In</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Sign Up</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container flashes">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block main %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="{{ url_for('static', filename='genC_Logo_noBG.png') }}" alt="">
+                <p>Golden, crispy, and made fresh.<br>Churros for every generation.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('menu') }}">Menu</a>
+                <a href="{{ url_for('cart') }}">Cart</a>
+                <a href="{{ url_for('orders') }}">My Orders</a>
+            </div>
+            <div>
+                <h4>Menu</h4>
+                <a href="{{ url_for('menu') }}#Regular">Regular</a>
+                <a href="{{ url_for('menu') }}#ChuBalls">ChuBalls</a>
+                <a href="{{ url_for('menu') }}#Special">Special</a>
+            </div>
+        </div>
+        <p class="container copyright">&copy; Gen-C Philippines &middot; A CS50 Final Project</p>
+    </footer>
+
+    {% if username %}
+        <!-- Order confirmation pop-up (filled in by static/script.js) -->
+        <dialog id="order-dialog" class="modal">
+            <form method="post">
+                <h2>Confirm Your Order</h2>
+                <p class="muted">Please review your items before placing the order.</p>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th class="right">Price</th>
+                                <th class="right">Qty</th>
+                                <th class="right">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" class="right"><strong>Total</strong></td>
+                                <td class="right total"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="hidden-fields"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Confirm Order</button>
+                </div>
+            </form>
+        </dialog>
+
+        <!-- Log out confirmation pop-up -->
+        <dialog id="logout-dialog" class="modal modal-sm">
+            <form action="{{ url_for('logout') }}" method="post">
+                <h2>Log out?</h2>
+                <p class="muted">Are you sure you want to log out, {{ username }}? Items in your cart will be saved for next time.</p>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Log Out</button>
+                </div>
+            </form>
+        </dialog>
+    {% endif %}
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

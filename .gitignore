@@ -1,0 +1,17 @@
+# Flask / Python
+flask_session/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Database (recreated automatically by app.py)
+genc.db
+
+# Editor / tools / OS
+.claude/
+.vscode/
+Thumbs.db
+desktop.ini
+node_modules/
